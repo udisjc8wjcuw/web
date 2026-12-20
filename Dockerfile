@@ -62,3 +62,5 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=6s --start-period=90s --retries=3 CMD curl -fsS http://127.0.0.1:8080/healthz >/dev/null || exit 1
 ENTRYPOINT ["/start.sh"]
 CMD []
+
+# cache bust core config save fix
