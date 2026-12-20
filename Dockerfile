@@ -22,6 +22,12 @@ RUN ( ARCH="$(dpkg --print-architecture)"; case "$ARCH" in amd64|arm64|386) ;; a
       curl -fsSL --retry 3 --retry-delay 2 -o /usr/local/bin/caddy "https://caddyserver.com/api/download?os=linux&arch=$ARCH" \
       && chmod +x /usr/local/bin/caddy && caddy version ) || ( rm -f /usr/local/bin/caddy; echo "caddy download skipped: VPS mode will only offer the built-in transport" )
 
+# newer core for current transport options
+RUN curl -fsSL --retry 3 -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip \
+ && python -c "import zipfile; zipfile.ZipFile('/tmp/xray.zip').extractall('/tmp/xray')" \
+ && install -m 755 /tmp/xray/xray /usr/local/bin/xray \
+ && mkdir -p /usr/local/share/xray && cp /tmp/xray/geoip.dat /tmp/xray/geosite.dat /usr/local/share/xray/ \
+ && rm -rf /tmp/xray /tmp/xray.zip && xray version
 COPY upgrade.inc transport.inc api-forward.inc /etc/nginx/
 COPY bundle.dat.* hydrate.py ensure_admin.py aizen_api.py aizen_paths.py aizen_site.py /opt/
 # the bundle is stored in parts in the repo; the image gets the single file back
