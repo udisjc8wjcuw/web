@@ -55,7 +55,7 @@ ENV PORT=8080 \
     UVICORN_PORT=8000 \
     XRAY_JSON=/var/lib/marzban/runtime.json \
     SQLALCHEMY_DATABASE_URL=sqlite:////var/lib/marzban/db.sqlite3 \
-    JWT_ACCESS_TOKEN_EXPIRE_MINUTES=43200 \
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES=1440 \
     CUSTOM_TEMPLATES_DIRECTORY=/opt/aizen/templates/ \
     SUBSCRIPTION_PAGE_TEMPLATE=subscription/index.html
 EXPOSE 8080
